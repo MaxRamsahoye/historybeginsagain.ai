@@ -4,8 +4,7 @@ https://maxramsahoye.github.io/historybeginsagain.ai/
 *History Begins Again! The End of ‘the End of History’ in the Age of AGI* — one of
 [The Civilisational Papers](https://maxramsahoye.github.io/civilisational.papers/).
 
-- `index.html` — version 2: the article, built on the same page software as the
+- `index.html` — version 2: the title page and abstract (the essay is forthcoming), built on the same page software as the
   other papers' sites (mechanicsofmetautopia.ai, complexemergencemodel.systems, …)
-- `sources/`, `list/`, `pdf/` — Sources, Pages and the PDF viewer
+- `list/` — the Pages menu
 - `v1/` — version 1.0, the first edition of the site, kept as it was
-- `node tools/make-pdf.js` — rebuilds `History Begins Again!.pdf` from the article
