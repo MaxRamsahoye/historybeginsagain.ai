@@ -2982,14 +2982,10 @@
         var pairs = refs.map(function (ref) {
           return { ref: ref, note: document.getElementById(ref.id.replace('ref-', 'note-')) };
         }).filter(function (p) { return p.note; });
-        // every other note in the left margin: notes 2, 4, 6 and so on
-        // (from section 1 on, the left margin holds the contents menu, so
-        // notes there go on the right)
-        var tocFrom = document.getElementById('mechanics');
-        pairs.forEach(function (p, i) {
-          var beforeToc = !tocFrom || !!(tocFrom.compareDocumentPosition(p.ref) & Node.DOCUMENT_POSITION_PRECEDING);
+        // every note in the right-hand margin (the left holds the contents menu)
+        pairs.forEach(function (p) {
           // (a note can name its side, and an element to centre on)
-          p.left = p.note.dataset.side ? p.note.dataset.side === 'left' : beforeToc && i % 2 === 1;
+          p.left = p.note.dataset.side === 'left';
           p.centre = p.note.dataset.centreOn ? document.querySelector(p.note.dataset.centreOn) : null;
           p.note.classList.toggle('sn-left', p.left);
         });
