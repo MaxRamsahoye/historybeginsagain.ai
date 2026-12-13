@@ -2296,6 +2296,46 @@
     }
 
 
+
+    /* epigraphs, as on capital.ai: italic, set in, their source below in small type */
+    .article-body .epigraph {
+      max-width: 620px;
+      margin: 40px 0 48px 2em;
+    }
+
+    .article-body .epigraph blockquote {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      max-width: none;
+    }
+
+    .article-body .epigraph blockquote p {
+      font-size: 1em;
+      line-height: 1.4;
+      font-style: italic;
+      margin: 0;
+    }
+
+    .article-body .epigraph blockquote p strong {
+      font-style: italic;
+    }
+
+    .article-body .epigraph figcaption {
+      margin-top: 6px;
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.68em;
+      color: var(--muted);
+    }
+
+    .article-body .epigraph:has(+ .epigraph) {
+      margin-bottom: 22px;
+    }
+
+    .article-body .epigraph + .epigraph {
+      margin-top: 22px;
+    }
+
     /* ---------- Pax Machina's teal: bands, links, accents ---------- */
     :root {
       --canvas-accent: #0f6e6a;
@@ -2473,8 +2513,8 @@
         <article>
           <div class="article-header">
             <p class="article-author"><a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener">Max Ramsahoye</a></p>
-            <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">History Begins Again!</span><span class="title-line">The End of ‘the End of History’</span><span class="title-line">in the Age of AGI</span></a></h1>
-            <p class="article-subtitle">As we enter the ‘age of AGI’, fundamentally new forms of decision-making and resource-allocation will become possible, beyond the legacy institutions of parliaments and markets</p>
+            <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">History Begins Again!</span></a></h1>
+            <p class="article-subtitle">The End of ‘the End of History’ in the Age of AGI</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the abstract">
               <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
                 <polygon points="14,19.469 21.031,8.531 14,11.813 6.969,8.531"/>
@@ -2484,11 +2524,41 @@
 
           <div class="article-body">
             <section id="overview" data-toc="off">
+              <button class="next-screen next-screen-overview" type="button" data-target="intro" aria-label="Continue to the introduction">
+                <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+                <polygon points="14,19.469 21.031,8.531 14,11.813 6.969,8.531"/>
+              </svg>
+              </button>
+
               <h2><a class="heading-link" href="#overview">Abstract</a></h2>
 
-              <p>Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a civilisation coordinated by parliaments and markets would constitute ‘the best of all possible world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making and resource-allocation will become possible, beyond these legacy institutions.</p>
+              <p>Since Fukuyama’s declaration of ‘the end of history’, it has been widely assumed that a civilisation coordinated by parliaments and markets would constitute ‘the best of all possible world-systems’. As we enter the ‘age of AGI’ however, fundamentally new forms of decision-making and resource-allocation will become possible, beyond these legacy institutions, just as they begin to replace and disempower humans with AI. Fortunately for us, history is beginning again.</p>
 
               <p class="overview-keywords">the end of history · post-AGI political economy · coordination studies · civilisation design</p>
+            </section>
+
+            <section id="intro">
+              <h2 data-toc="Introduction"><a class="heading-link" href="#intro">0. Introduction</a></h2>
+
+              <figure class="epigraph">
+                <blockquote><p>‘The state of monarchy is the supremest thing upon earth’</p></blockquote>
+                <figcaption>&mdash; King James I of England <em><a href="https://history.hanover.edu/courses/excerpts/eurjam1.html" target="_blank" rel="noopener">Speech to Parliament</a></em> (1609)</figcaption>
+              </figure>
+
+              <figure class="epigraph">
+                <blockquote><p>‘an unabashed victory of economic and political liberalism… the end point of <strong>mankind’s</strong> ideological evolution and the universalization of Western liberal democracy as the final form of <strong>human</strong> government.’</p></blockquote>
+                <figcaption>&mdash; Francis Fukuyama <em><a href="https://pages.ucsd.edu/~bslantchev/courses/pdf/Fukuyama%20-%20End%20of%20History.pdf" target="_blank" rel="noopener">The End of History?</a></em> published in <em>The National Interest</em> (1989)</figcaption>
+              </figure>
+
+              <p>From monarchy to democracy, feudalism to capitalism, every system of power, is accompanied by its own legitimising myths.<a class="sidenote-ref" id="ref-1" href="#note-1" aria-label="Note 1"></a><span class="sidenote" id="note-1" role="note"><a class="sidenote-label" href="#ref-1" aria-label="Back to note 1 in the text"></a>This is well-documented in the discipline of political psychology as a core feature of ‘social dominance theory’ (SDT):<span class="sn-q">“Legitimizing myths are attitudes, values, beliefs, or ideologies that provide moral and intellectual support to and justification for the group-based hierarchical social structure and the unequal distribution of value in social systems”</span> Shanto Iyengar and William J. McGuire eds <em>Explorations in Political Psychology</em> (Duke University Press, 1993) p.208.</span> The most forceful of which invokes the higher-authority of <em>eternal law</em> and <em>moral destiny</em>: that what currently exists, what we have reached at long last, is ‘the best of all possible worlds’ and will be for all time. Across history, this theodicy has served to protect ruling elites from institutional change, driven by new technology, that threatens their power.<a class="sidenote-ref" id="ref-2" href="#note-2" aria-label="Note 2"></a><span class="sidenote" id="note-2" role="note"><a class="sidenote-label" href="#ref-2" aria-label="Back to note 2 in the text"></a>Be it the feudal structure of England undone by the democratising influence of the printing press or the techno-feudalism of Silicon Valley, soon to be obsoleted by the post-scarcity potential of AI.</span></p>
+
+              <p>Since Fukuyama declared <a href="https://pages.ucsd.edu/~bslantchev/courses/pdf/Fukuyama%20-%20End%20of%20History.pdf" target="_blank" rel="noopener">‘The End of History’</a> in 1989, the hegemonic consensus in the West has been that representative democracy and market capitalism constitute the ideal civilisation design. Recently this view has been reaffirmed, <a href="https://philarchive.org/rec/GOLLFC-2" target="_blank" rel="noopener">‘Liberalism Forever’</a> echo Goldstein &amp; Salib (if conspicuously absent reference to their predecessor). Their thesis: that democracy and markets will not only structurally hold for ‘the age of AGI’, but ought to continue as optimal institutions for ‘the long-term future’.<a class="sidenote-ref" id="ref-3" href="#note-3" aria-label="Note 3"></a><span class="sidenote" id="note-3" role="note"><a class="sidenote-label" href="#ref-3" aria-label="Back to note 3 in the text"></a>Toby Ord in <em>The Precipice</em> (2020) espouses a similar sentiment<span class="sn-q">“We may also reach a form of social or political maturity, where we are no longer flirting with radical new systems such as the totalitarian and communist experiments of the twentieth century, and have developed a stable society that could never again descend into tyranny.”</span></span></p>
+
+              <p>On the contrary, I contend that <em>‘the end of history’ model</em> is predictably a contingent and transient historical artifact of modernity, structurally incapable of surviving the post-AGI transition. To subversively borrow from Fukuyama, AGI, ‘will serve to get history started once again’: it will undermine the already collapsing twin pillars of political economy and enable a fundamentally new institutional design to emerge. If the invention of AGI does not inadvertently cause ‘the end of the world’ (existential catastrophe), it will systematically bring about the ‘end of capitalism’ as we know it.<a class="sidenote-ref" id="ref-4" href="#note-4" aria-label="Note 4"></a><span class="sidenote" id="note-4" role="note"><a class="sidenote-label" href="#ref-4" aria-label="Back to note 4 in the text"></a>To play on a popular quote from Jameson.</span> Over the coming decades, as the fourth industrial revolution advances, we could see a <em>major societal transition</em>.</p>
+
+              <p>Ultimately, the mechanisms that have historically coordinated <em>human</em> decision-making and resource-allocation &ndash; markets and parliaments, prices and votes, capital and x &ndash; will be rendered obsolete by total automation, as the new technological condition of the 21st century.</p>
+
+              <p><strong>In the next section, I reason through how the axioms upon which these institutions were founded and the parameters within which they operate will no longer hold with AGI.</strong> Each point details (1) an assumption upon which the institution is predicated and the current condition it operates in (2) followed by the systemic contradiction that AGI poses, as well as the transition it will realise.</p>
             </section>
 
 
