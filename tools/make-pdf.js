@@ -152,8 +152,8 @@ const CSS = `
       title: title.innerHTML,
       titleText: q('.article-title').textContent.replace(/\s+/g, ' ').trim(),
       subtitle: q('.article-subtitle').innerHTML,
-      // the Overview on one page, the sections after it in the band on another
-      bandPages: n ? [html(sections.slice(0, 1))].concat(n > 1 ? [html(sections.slice(1, n))] : []) : [],
+      // the Overview and the sections after it in the band (Context) together on one page
+      bandPages: n ? [html(sections.slice(0, n))] : [],
       rest: html(sections.slice(n)),
       notes: notes,
     };
