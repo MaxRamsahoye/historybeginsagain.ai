@@ -509,9 +509,9 @@
     }
 
     /* loading screen: on the cover's teal, a timeline draws itself and stops
-       at a full stop (the end of history); then a stroke rises from the dot
-       and makes it an exclamation mark (history begins again!), as the line
-       behind it fades. Until the page is ready it plays again; then it holds
+       at a full stop (the end of history); then its last stretch thickens
+       into the bar of an exclamation mark on its side (history begins
+       again!), as the rest of the line fades. Until the page is ready it plays again; then it holds
        a moment and fades to reveal the page */
     .loader {
       position: fixed;
@@ -574,7 +574,7 @@
       transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    /* 3. the stroke rises over it: ! — and the line behind fades */
+    /* 3. the line's end thickens into the bar of a ! on its side, and the rest of the line fades */
     .loader.ld-rise .ld-bar {
       stroke-dashoffset: 0;
       transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
@@ -2432,10 +2432,11 @@
 </head>
 <body>
   <div class="loader" aria-hidden="true">
-    <svg viewBox="0 0 120 60">
-      <!-- the timeline, ending at the full stop; the bar that makes it a ! -->
-      <path class="ld-line" pathLength="100" d="M6 50 H88"/>
-      <path class="ld-bar" pathLength="100" d="M104 38 V8"/>
+    <svg viewBox="0 36 120 28">
+      <!-- the timeline, ending at the full stop; the bar along its last
+           stretch that makes it a ! (on its side) -->
+      <path class="ld-line" pathLength="100" d="M6 50 H95"/>
+      <path class="ld-bar" pathLength="100" d="M68 50 H95"/>
       <circle class="ld-dot" cx="104" cy="50" r="3.4"/>
     </svg>
   </div>
@@ -2470,7 +2471,7 @@
       Promise.all([loaded, fonts]).then(function () { ready = true; });
 
       var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      // the line (900ms), the full stop (at 900), a pause, the rise (from
+      // the line (900ms), the full stop (at 900), a pause, the bar (from
       // 1350, 500ms), then a moment to read the ! before the page
       var STOP = 900, RISE = 1350, DONE = 2250, HOLD = 150, MAX_MS = 7000;
       var t0 = performance.now();
