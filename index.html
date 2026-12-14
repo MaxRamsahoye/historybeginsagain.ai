@@ -2315,7 +2315,7 @@
     /* epigraphs, as on capital.ai: italic, set in, their source below in small type */
     .article-body .epigraph {
       max-width: 620px;
-      margin: 40px 0 48px 2em;
+      margin: 72px 0 80px 2em;
     }
 
     .article-body .epigraph blockquote {
@@ -2337,18 +2337,45 @@
     }
 
     .article-body .epigraph figcaption {
-      margin-top: 6px;
+      margin-top: 8px;
       font-family: 'IBM Plex Sans', sans-serif;
       font-size: 0.68em;
       color: var(--muted);
     }
 
+    /* the sources' links: in the link colour, without an underline */
+    .article-body .epigraph figcaption a {
+      text-decoration: none;
+    }
+
+    .article-body .epigraph figcaption a:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
     .article-body .epigraph:has(+ .epigraph) {
-      margin-bottom: 22px;
+      margin-bottom: 44px;
     }
 
     .article-body .epigraph + .epigraph {
-      margin-top: 22px;
+      margin-top: 44px;
+    }
+
+    /* the Introduction's heading: kept for the contents menu (and screen
+       readers), not shown in the article */
+    #intro > h2 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    #intro > h2 + .epigraph {
+      margin-top: 0;
     }
 
     /* ---------- Pax Machina's teal: bands, links, accents ---------- */
