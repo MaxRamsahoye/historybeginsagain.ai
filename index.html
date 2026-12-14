@@ -508,9 +508,11 @@
       from { opacity: 0; }
     }
 
-    /* loading screen: on the cover's teal, a ring closes (the end of history),
-       then opens and runs again (history begins again) until the page is
-       ready; it holds a moment, then fades to reveal the page */
+    /* loading screen: on the cover's teal, a timeline draws itself and stops
+       at a full stop (the end of history); then a stroke rises from the dot
+       and makes it an exclamation mark (history begins again!), as the line
+       behind it fades. Until the page is ready it plays again; then it holds
+       a moment and fades to reveal the page */
     .loader {
       position: fixed;
       inset: 0;
@@ -529,44 +531,65 @@
     }
 
     .loader svg {
-      width: 64px;
-      height: 64px;
+      width: 168px;
+      height: auto;
       overflow: visible;
-      transform: rotate(-90deg);
     }
 
-    .loader circle {
+    .loader .ld-line,
+    .loader .ld-bar {
       fill: none;
       stroke: currentColor;
-      stroke-width: 1.6;
-    }
-
-    .loader .loader-track {
-      opacity: 0.18;
-    }
-
-    .loader .loader-fill {
       stroke-linecap: round;
     }
 
-    /* the moment the ring closes: a pulse outwards */
-    .loader .loader-echo {
-      opacity: 0;
-      stroke-width: 1;
-      transform-origin: 15px 15px;
+    .loader .ld-line {
+      stroke-width: 1.4;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
     }
 
-    .loader.loader-closed .loader-echo {
-      animation: loader-echo 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+    .loader .ld-bar {
+      stroke-width: 5;
+      stroke-dasharray: 100;
+      stroke-dashoffset: 100;
     }
 
-    @keyframes loader-echo {
-      from { opacity: 0.7; transform: scale(1); }
-      to { opacity: 0; transform: scale(1.9); }
+    .loader .ld-dot {
+      fill: currentColor;
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+    }
+
+    /* 1. the line runs to its end */
+    .loader.ld-run .ld-line {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    /* 2. the full stop */
+    .loader.ld-stop .ld-dot {
+      transform: scale(1);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 3. the stroke rises over it: ! — and the line behind fades */
+    .loader.ld-rise .ld-bar {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+
+    .loader.ld-rise .ld-line {
+      opacity: 0.15;
+      transition: opacity 0.9s ease-out, stroke-dashoffset 0s;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .loader.loader-closed .loader-echo { animation: none; }
+      .loader .ld-line { stroke-dashoffset: 0; opacity: 0.15; }
+      .loader .ld-bar { stroke-dashoffset: 0; }
+      .loader .ld-dot { transform: none; }
+      .loader * { transition: none !important; }
     }
 
     /* after the loading screen: the top section fades in, line by line */
@@ -2382,10 +2405,11 @@
 </head>
 <body>
   <div class="loader" aria-hidden="true">
-    <svg viewBox="0 0 30 30">
-      <circle class="loader-track" cx="15" cy="15" r="13"/>
-      <circle class="loader-echo" cx="15" cy="15" r="13"/>
-      <circle class="loader-fill" cx="15" cy="15" r="13"/>
+    <svg viewBox="0 0 120 60">
+      <!-- the timeline, ending at the full stop; the bar that makes it a ! -->
+      <path class="ld-line" pathLength="100" d="M6 50 H88"/>
+      <path class="ld-bar" pathLength="100" d="M104 38 V8"/>
+      <circle class="ld-dot" cx="104" cy="50" r="3.4"/>
     </svg>
   </div>
   <noscript><style>.loader { display: none; }</style></noscript>
@@ -2419,11 +2443,10 @@
       Promise.all([loaded, fonts]).then(function () { ready = true; });
 
       var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var fill = loader.querySelector('.loader-fill');
-      var LENGTH = 2 * Math.PI * 13;
-      var LAP = reduced ? 0 : 1500, HOLD = 450, MAX_MS = 7000;
+      // the line (900ms), the full stop (at 900), a pause, the rise (from
+      // 1350, 500ms), then a moment to read the ! before the page
+      var STOP = 900, RISE = 1350, DONE = 2250, HOLD = 150, MAX_MS = 7000;
       var t0 = performance.now();
-      fill.style.strokeDasharray = LENGTH + ' ' + LENGTH;
 
       function finish() {
         // The page script plays the completion chord on this.
@@ -2439,22 +2462,25 @@
         }, HOLD);
       }
 
-      // one lap: the ring draws itself closed; closed, it pulses, and opens
-      // again for another lap while the page is still loading
-      function lap() {
-        loader.classList.remove('loader-closed');
-        fill.style.transition = 'none';
-        fill.style.strokeDashoffset = reduced ? 0 : LENGTH;
-        fill.getBoundingClientRect();
-        fill.style.transition = 'stroke-dashoffset ' + LAP + 'ms cubic-bezier(0.65, 0, 0.35, 1)';
-        fill.style.strokeDashoffset = 0;
-        setTimeout(function () {
-          loader.classList.add('loader-closed');
-          if (ready || performance.now() - t0 >= MAX_MS) finish();
-          else setTimeout(lap, reduced ? 120 : 700);
-        }, LAP);
+      function play() {
+        loader.classList.remove('ld-run', 'ld-stop', 'ld-rise');
+        loader.getBoundingClientRect();
+        requestAnimationFrame(function () {
+          loader.classList.add('ld-run');
+          setTimeout(function () { loader.classList.add('ld-stop'); }, STOP);
+          setTimeout(function () { loader.classList.add('ld-rise'); }, RISE);
+          setTimeout(function () {
+            // still loading: history ends, and begins again, once more
+            if (ready || performance.now() - t0 >= MAX_MS) finish();
+            else play();
+          }, DONE);
+        });
       }
-      requestAnimationFrame(lap);
+      if (reduced) {
+        (function wait() {
+          if (ready || performance.now() - t0 >= MAX_MS) finish(); else setTimeout(wait, 60);
+        })();
+      } else play();
     })();
   </script>
   <div class="frame-header">
