@@ -81,6 +81,8 @@ const CSS = `
   .band-page:has(> section.band-alt:first-child) { justify-content: flex-start; }
   .band-page > section.band-alt:first-child { margin-top: -24mm; padding-top: 30mm; padding-bottom: 20mm; }
   .band-page section.band-alt + section { margin-top: 38pt; }
+  /* room under the keywords before the Context band */
+  .band-page #overview + section.band-alt { margin-top: 52pt; }
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
