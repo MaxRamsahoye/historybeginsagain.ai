@@ -65,7 +65,7 @@ const CSS = `
     display: flex; flex-direction: column; justify-content: center;
     background: #0e5a5a; color: #e9f6f1;
   }
-  .band-page a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
+  .band-page a { color: #f3c77a; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 2pt; }
   /* a little smaller than the article's text, so that the Overview keeps to its page */
   .band-page { font-size: 12pt; line-height: 1.38; }
   .band-page h2 { font-size: 18pt; }

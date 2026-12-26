@@ -264,6 +264,13 @@
       color: inherit;
     }
 
+    /* on the teal bands, every link (not only those to other sites) in the
+       second accent, its underline too */
+    :is(html.band-purple:not([data-theme]), html[data-theme="dark"]) :is(#overview, .in-band) a:not(.heading-link) {
+      color: var(--inverse-link);
+      text-decoration-color: currentColor;
+    }
+
     /* the author's name stays in the text colour, at the top and in the footer */
     html.colour a.author-link,
     html.colour .site-footer a.author-link {
@@ -2429,7 +2436,9 @@
       --inverse-bg: #0e5a5a;
       --inverse-bg-alt: #0b4c4c;
       --inverse-ink: #e9f6f1;
-      --inverse-link: #e9f6f1;
+      /* the links on the teal bands, their text and underline, in a second
+         accent: a soft amber against the teal */
+      --inverse-link: #f3c77a;
     }
 
     html[data-theme="dark"] {
@@ -2441,7 +2450,9 @@
       --inverse-bg: #0e5a5a;
       --inverse-bg-alt: #0b4c4c;
       --inverse-ink: #e9f6f1;
-      --inverse-link: #e9f6f1;
+      /* the links on the teal bands, their text and underline, in a second
+         accent: a soft amber against the teal */
+      --inverse-link: #f3c77a;
     }
   </style>
 </head>
