@@ -85,7 +85,7 @@ const CSS = `
   /* the article proper starts on a page of its own */
   .article-start { break-before: page; }
   .article-start > h2:first-child { margin-top: 0; }
-  .band-label { margin: 22pt 0 3pt; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; font-size: 7.5pt; letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; }
+  .band-label { margin: 22pt 0 7pt; font-family: 'IBM Plex Sans', sans-serif; font-weight: 500; font-size: 8.5pt; letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; }
   .overview-keywords { margin-top: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 9pt; letter-spacing: 0.02em; }
   ul { margin: 6pt 0 10pt; padding: 0; list-style: none; }
   li { margin: 0 0 4pt; padding-left: 1.3em; text-indent: -1.3em; }
