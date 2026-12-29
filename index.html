@@ -2601,6 +2601,36 @@
       }
     }
 
+    /* the paper's status, on the author's line after it (on its own line
+       beneath it on phones), with a link to its notes on AI use on The
+       Civilisational Papers (as on themetacrisis.global) */
+    .article-header .article-author {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 24px;
+      row-gap: 6px;
+    }
+
+    @media (min-width: 1240px) {
+      .article-header .article-author {
+        flex-wrap: nowrap;
+        width: max-content;
+        white-space: nowrap;
+      }
+    }
+
+    .article-header .article-status {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.01em;
+      color: var(--link-blue);
+    }
+
+    html .article-header .article-status a.author-link {
+      color: inherit;
+    }
+
     /* ---------- Pax Machina's teal: bands, links, accents ---------- */
     :root {
       --canvas-accent: #0f6e6a;
@@ -2870,7 +2900,7 @@
       <main class="main-area">
         <article>
           <div class="article-header">
-            <p class="article-author">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></p>
+            <p class="article-author"><span class="article-by">Part of <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/" target="_blank" rel="noopener"><em>The Civilisational Papers</em></a> by <a class="author-link" href="https://maxramsahoye.github.io/max/" target="_blank" rel="noopener"><em>Max Ramsahoye</em></a></span><span class="article-status">Work-in-Progress &ndash; Currently AI-assisted (see notes on AI use <a class="author-link" href="https://maxramsahoye.github.io/civilisational.papers/ai-use/" target="_blank" rel="noopener">here</a>)</span></p>
             <h1 class="article-title"><a class="heading-link title-top" href="#"><span class="title-line">History Begins Again!</span></a></h1>
             <p class="article-subtitle">The End of ‘the End of History’ in the Age of AGI</p>
             <button class="next-screen" type="button" data-target="overview" aria-label="Continue to the abstract">

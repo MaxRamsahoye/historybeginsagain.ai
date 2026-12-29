@@ -47,6 +47,9 @@ const CSS = `
      title in Inter Bold, the subtitle under it in Inter Medium */
   .author { margin: 0 0 18pt; font-family: 'IBM Plex Sans', sans-serif; font-size: 10pt; color: #8c8c8c; }
   .author a { color: inherit; }
+  /* the paper's status beneath the author's line, in the teal */
+  .author .article-status { display: block; margin-top: 4pt; font-size: 9pt; color: #0f6e6a; }
+  .author .article-status a { color: inherit; text-decoration: underline; text-underline-offset: 1.5pt; }
   h1 { margin: 0 0 14pt; font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.02em; font-size: 29pt; line-height: 1.08; }
   h1 .title-line { display: block; white-space: nowrap; }
   .subtitle { margin: -4pt 0 0; font-family: 'Inter', sans-serif; font-weight: 500; letter-spacing: -0.015em; font-size: 16.5pt; line-height: 1.2; }
